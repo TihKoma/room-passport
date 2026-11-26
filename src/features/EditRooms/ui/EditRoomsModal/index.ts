@@ -1,0 +1,1 @@
+export { EditRoomsModal } from './EditRoomsModal';

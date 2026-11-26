@@ -1,0 +1,16 @@
+.popup {
+  margin-top: var(--g-space-xs);
+}
+
+.popupContent {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  max-height: 280px;
+}
+
+.optionsFilterContainer {
+  padding: var(--g-space-xs) var(--g-space-xs) var(--g-space-s) var(--g-space-xs);
+  border-bottom: 1px solid var(--g-color-line-generic);
+}

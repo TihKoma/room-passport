@@ -1,0 +1,1 @@
+export { LastWallpaperDistribution } from './LastWallpaperDistribution';

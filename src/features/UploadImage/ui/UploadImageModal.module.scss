@@ -1,0 +1,17 @@
+$drop-zone-width: 416px;
+$drop-zone-height: 220px;
+
+.drop-zone,
+.preview-container {
+  width: $drop-zone-width;
+  height: $drop-zone-height;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: $drop-zone-width;
+  height: $drop-zone-height;
+}

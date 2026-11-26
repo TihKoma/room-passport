@@ -1,0 +1,28 @@
+.root {
+  display: flex;
+  flex-direction: column;
+
+  padding: var(--g-spacing-5);
+}
+
+.footer-button {
+  width: 100%;
+}
+
+.skeleton-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-row {
+  margin-top: var(--g-spacing-4);
+}
+
+.footer-button-skeleton {
+  :global {
+    .g-button__text {
+      display: flex;
+      align-items: center;
+    }
+  }
+}

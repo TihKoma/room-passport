@@ -1,0 +1,70 @@
+:root {
+  --image-width: 310px;
+  --image-height: 186px;
+  --compact-image-width: 128px;
+  --compact-image-height: 68px;
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-space-l);
+
+  width: 100%;
+
+  &.compact {
+    & .grid {
+      grid-template-columns: repeat(auto-fill, var(--compact-image-width));
+      gap: var(--g-spacing-2);
+    }
+
+    & .image-container {
+      width: var(--compact-image-width);
+      height: var(--compact-image-height);
+      border-radius: var(--g-border-radius-s);
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--image-width));
+  gap: var(--g-spacing-3);
+}
+
+.image-container {
+  cursor: pointer;
+
+  overflow: hidden;
+
+  width: var(--image-width);
+  height: var(--image-height);
+  border-radius: var(--g-border-radius-l);
+}
+
+.image {
+  height: 100%;
+}
+
+.loader {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--image-width));
+  gap: var(--g-spacing-3);
+
+  width: 100%;
+
+  &.compact {
+    grid-template-columns: repeat(auto-fill, var(--compact-image-width));
+    gap: var(--g-spacing-1);
+
+    & .skeleton {
+      width: var(--compact-image-width);
+      height: var(--compact-image-height);
+    }
+  }
+}
+
+.skeleton {
+  width: var(--image-width);
+  height: var(--image-height);
+}

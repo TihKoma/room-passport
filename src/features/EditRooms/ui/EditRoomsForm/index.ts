@@ -1,0 +1,1 @@
+export { EditRoomsForm } from './EditRoomsForm';

@@ -1,0 +1,74 @@
+.root {
+  cursor: pointer;
+
+  display: flex;
+  gap: var(--g-spacing-1);
+  align-items: center;
+
+  padding: var(--g-spacing-2) var(--g-spacing-4);
+  border-radius: var(--g-border-radius-l);
+
+  background-color: var(--g-color-base-background);
+
+  &:hover {
+    background-color: var(--g-color-base-generic);
+  }
+}
+
+.image {
+  width: 200px;
+  height: 110px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--g-spacing-2);
+  align-items: flex-start;
+  justify-content: center;
+
+  min-width: 0;
+  margin-left: var(--g-spacing-2);
+}
+
+.location-tag {
+  margin-right: var(--g-spacing-2);
+}
+
+.title {
+  overflow: hidden;
+
+  min-width: 24px;
+  max-width: 100%;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  white-space: wrap;
+}
+
+.drag-indicator {
+  /* autoprefixer должен отработать и добавить -webkit- для safari */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  cursor: grab;
+}
+
+.dragging {
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  cursor: grabbing;
+
+  z-index: 999;
+
+  background-color: #f2f2f2;
+
+  &:hover {
+    background-color: #f2f2f2;
+  }
+}
+
+.switch-container {
+  margin-left: var(--g-spacing-5);
+}

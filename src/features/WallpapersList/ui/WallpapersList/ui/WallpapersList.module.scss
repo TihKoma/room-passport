@@ -1,0 +1,22 @@
+.root {
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // 280px - Высота панели инструментов и заголовка страницы которые не должны прокручиваться
+  max-height: calc(100vh - 280px);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.toolbar-label {
+  font-size: 14px;
+  color: var(--g-color-text-secondary);
+}

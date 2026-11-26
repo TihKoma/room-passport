@@ -1,0 +1,8 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g-space-m);
+  align-items: center;
+
+  width: 100%;
+}

@@ -1,0 +1,35 @@
+.popupRoot {
+  display: flex;
+  flex-direction: column;
+
+  width: 340px;
+}
+
+.popupContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-space-m);
+
+  padding: var(--g-space-m);
+}
+
+.popupTitle {
+  padding: var(--g-space-s);
+  border-bottom: 1px solid var(--g-color-line-generic);
+}
+
+.popupFooter {
+  padding: var(--g-space-s);
+  border-top: 1px solid var(--g-color-line-generic);
+}
+
+.filterButtonContent {
+  display: flex;
+  gap: var(--g-space-s);
+  align-items: center;
+}
+
+.deleteButton {
+  display: flex;
+  align-items: center;
+}
