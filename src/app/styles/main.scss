@@ -1,0 +1,20 @@
+@use './themes';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  --g-space-base: 4px;
+  --g-space-xs: var(--g-space-base);
+  --g-space-s: calc(var(--g-space-base) * 1.5);
+  --g-space-m: calc(var(--g-space-base) * 2);
+  --g-space-l: calc(var(--g-space-base) * 2.5);
+  --g-space-xl: calc(var(--g-space-base) * 3);
+  --g-space-2-xl: calc(var(--g-space-base) * 4);
+  --g-space-3-xl: calc(var(--g-space-base) * 6);
+  --g-space-4-xl: calc(var(--g-space-base) * 8);
+  --g-space-5-xl: calc(var(--g-space-base) * 10);
+}

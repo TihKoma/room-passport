@@ -1,0 +1,49 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-3);
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 100%;
+}
+
+.table {
+  flex: auto;
+}
+
+.column {
+  height: 24px;
+}
+
+.skeleton-cell {
+  height: 20px;
+}
+
+.actions-container {
+  display: flex;
+  gap: var(--g-spacing-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters-container {
+  display: flex;
+  gap: var(--g-spacing-4);
+}
+
+.filters-error-text {
+  display: flex;
+  gap: var(--g-spacing-1);
+  align-items: center;
+}
+
+.table tr:hover {
+  .room-info-button {
+    visibility: visible;
+  }
+}
+
+.room-info-button {
+  visibility: hidden;
+}

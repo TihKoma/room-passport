@@ -1,0 +1,1 @@
+export { WallpapersPage } from './WallpapersPage';

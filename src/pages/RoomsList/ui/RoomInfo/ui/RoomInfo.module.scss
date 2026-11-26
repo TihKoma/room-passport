@@ -1,0 +1,64 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-4);
+}
+
+.room-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-1);
+}
+
+.image-container {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  max-height: 360px;
+  border: 1px solid var(--g-color-line-generic);
+  border-radius: var(--g-border-radius-l);
+}
+
+.room-image {
+  pointer-events: none;
+
+  display: block;
+
+  width: 100%;
+
+  object-fit: cover;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.image-placeholder {
+  margin: var(--g-spacing-5);
+}
+
+.skeleton-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-4);
+}
+
+.skeleton-item {
+  height: 40px;
+}
+
+.room-image-skeleton {
+  display: block;
+
+  height: 180px;
+  border-radius: var(--g-border-radius-l);
+
+  &.hidden {
+    display: none;
+  }
+}

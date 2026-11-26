@@ -1,0 +1,15 @@
+.root {
+  position: relative;
+
+  width: 100%;
+}
+
+.input {
+  width: 340px;
+}
+
+.icon {
+  margin: 0 var(--g-spacing-2);
+
+  color: var(--g-color-text-secondary);
+}

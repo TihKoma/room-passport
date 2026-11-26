@@ -1,0 +1,17 @@
+.content {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--g-spacing-6) var(--g-spacing-8);
+}
+
+.title {
+  flex-grow: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+
+  height: 90px;
+  padding-bottom: var(--g-spacing-4);
+}

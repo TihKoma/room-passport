@@ -1,0 +1,49 @@
+@use 'src/shared/styles/constants';
+
+.root {
+  display: grid;
+  grid-template-areas:
+    'column1 column2 column3'
+    'gallery gallery gallery'
+    'links links links';
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: var(--g-spacing-7);
+
+  width: 100%;
+
+  @media (max-width: constants.$laptop-m) {
+    grid-template-areas:
+      'integrations hardware'
+      'options network_settings'
+      'video pad'
+      'firmware _'
+      'gallery gallery'
+      'links links';
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: constants.$tablet) {
+    grid-template-areas:
+      'integrations'
+      'hardware'
+      'options'
+      'network_settings'
+      'video'
+      'pad'
+      'firmware'
+      'gallery'
+      'links';
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-7);
+
+  @media (max-width: constants.$laptop-m) {
+    display: contents;
+  }
+}

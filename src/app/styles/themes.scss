@@ -1,0 +1,23 @@
+.g-root_theme_light {
+  --g-color-text-link: var(--g-color-text-secondary);
+  --g-color-text-link-hover: var(--g-color-text-secondary);
+  --g-color-text-link-visited: var(--g-color-text-secondary);
+  --g-color-text-link-visited-hover: var(--g-color-text-secondary);
+  --g-color-base-brand: #1f1f1f;
+  --g-color-base-brand-hover: rgb(31 31 31 / 80%);
+  --g-color-base-selection: var(--g-color-base-simple-hover);
+  --g-color-base-selection-hover: var(--g-color-base-simple-hover-solid);
+  --g-color-line-brand: var(--g-color-base-brand);
+  --g-color-root-background: #f5f5f5;
+}
+
+.g-checkbox__icon,
+.g-button_view_action {
+  color: var(--g-color-text-light-primary) !important;
+}
+
+.g-tooltip {
+  color: var(--g-color-text-light-primary);
+
+  --_--background-color: var(--g-color-base-brand);
+}
