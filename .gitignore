@@ -44,3 +44,4 @@ nginx/csp_nginx.conf
 .cursorignore
 .cursor/
 .claude/
+tests/__har__/
