@@ -1,0 +1,69 @@
+.root {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: var(--g-space-m);
+  left: var(--g-space-m);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: var(--g-space-4-xl);
+  padding: var(--g-space-xs) var(--g-space-m);
+  border-radius: 16px;
+
+  background-color: var(--g-color-base-background);
+}
+
+.imageFrame {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+}
+
+.skeleton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  border-radius: var(--g-border-radius-l);
+}
+
+.image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  border-radius: var(--g-border-radius-l);
+}
+
+.image-hidden {
+  opacity: 0;
+}
+
+.image-placeholder {
+  width: auto;
+  height: 100%;
+}
+
+.image-mask {
+  position: absolute;
+  inset: 8px;
+
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+
+.actions {
+  position: absolute;
+  z-index: 1;
+  right: var(--g-spacing-2);
+  bottom: var(--g-spacing-3);
+
+  display: flex;
+  gap: var(--g-spacing-2);
+}

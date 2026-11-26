@@ -1,0 +1,62 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &_vertical {
+    flex-direction: column;
+  }
+
+  &_horizontal {
+    flex-direction: row;
+  }
+}
+
+.field:global(.g-select) {
+  width: 100%;
+}
+
+.labelContainer {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+
+  &_horizontal {
+    align-items: flex-start;
+
+    width: 180px;
+  }
+}
+
+.label {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.required {
+  color: var(--g-color-text-danger);
+}
+
+.tooltip {
+  flex-shrink: 0;
+}
+
+.tooltipTrigger {
+  cursor: help;
+
+  width: 16px;
+  height: 16px;
+
+  color: var(--g-color-text-secondary);
+
+  &:hover {
+    color: var(--g-color-text-primary);
+  }
+}
+
+.inputContainer {
+  width: 100%;
+}

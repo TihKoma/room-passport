@@ -1,0 +1,29 @@
+.root {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+}
+
+.content {
+  transition: filter 0.2s ease;
+}
+
+.content-loading {
+  pointer-events: none;
+  user-select: none;
+
+  filter: blur(6px);
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.content-empty {
+  min-height: 200px;
+}

@@ -1,0 +1,1 @@
+export { WallpaperImage } from './WallpaperImage';

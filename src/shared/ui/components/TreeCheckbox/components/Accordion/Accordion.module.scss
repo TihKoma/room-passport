@@ -1,0 +1,19 @@
+.root {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  border: none;
+
+  :global(.g-disclosure__content) {
+    padding: 0;
+  }
+}
+
+.inner-content {
+  padding-left: var(--g-spacing-6);
+
+  :global(.g-disclosure__trigger) {
+    padding: 0 var(--g-spacing-3) 0 0;
+  }
+}

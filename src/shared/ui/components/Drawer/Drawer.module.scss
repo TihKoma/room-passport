@@ -1,0 +1,42 @@
+.root {
+  --gn-drawer-item-position: fixed;
+  --gn-drawer-item-z-index: 100;
+  --gn-drawer-veil-z-index: 100;
+
+  width: 100%;
+
+  .veil {
+    position: fixed;
+  }
+}
+
+.drawer {
+  overflow: hidden;
+
+  width: 710px;
+
+  background-color: var(--g-color-base-background);
+}
+
+.header {
+  display: flex;
+  gap: var(--g-spacing-4);
+  align-items: center;
+  justify-content: space-between;
+
+  padding: var(--g-spacing-4) var(--g-spacing-5);
+  border-bottom: 1px solid var(--g-color-line-generic);
+}
+
+.content {
+  overflow: auto;
+
+  height: calc(100% - 69px);
+  padding: var(--g-spacing-5);
+}
+
+.header-block {
+  display: flex;
+  gap: var(--g-spacing-4);
+  align-items: center;
+}

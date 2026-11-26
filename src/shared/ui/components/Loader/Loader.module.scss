@@ -1,0 +1,11 @@
+.loaderContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  // фоллбэк на vh если dvh не работает
+  height: 100vh;
+  height: 100dvh;
+}
