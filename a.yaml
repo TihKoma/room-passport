@@ -1,0 +1,439 @@
+service: passport_of_conference_rooms
+title: Room Passport V2 (frontend)
+
+shared:
+  requirements_lxc: &requirements_lxc
+    cores: 2
+    ram: 4GB
+    disk: 10GB
+    sandbox:
+      dns: dns64
+      priority:
+        class: SERVICE
+        subclass: HIGH
+      client_tags: GENERIC & LINUX & HDD & LXC
+      container_resource: 6771173972 # LXC контейнер с докером
+      privileged: true
+
+  requirements: &requirements
+    cores: 2
+    ram: 4GB
+    disk: 10GB
+    sandbox:
+      dns: dns64
+      priority:
+        class: SERVICE
+        subclass: HIGH
+
+arcanum:
+  auto_merge:
+    requirements:
+      - system: arcanum
+        type: comment_issues_closed
+      - system: arcanum
+        type: st_issue_linked
+        data:
+          in_commit_message: true
+  review:
+    auto_assign: true
+    disabling_policy: need_reason
+    skip_review_for: robots
+    groups:
+      # frontend-team:@id=0000 - Ревьювер Группа 1
+      # frontend-team:@id=0000 - Ревьювер Группа 2
+      # frontend-team:@id=0000 - Ревьювер ТЛ
+      - name: frontend-reviewers-1
+        roles:
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+      - name: frontend-reviewers-2
+        roles:
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+      - name: frontend-all
+        roles: 'frontend-team:@id=0000, frontend-team:@id=0000'
+    rules:
+      - authors: 'frontend-team:@id=0000'
+        reviewers:
+          name: frontend-reviewers-1
+          ship: 1
+          assign: 2
+      - authors: 'frontend-team:@id=0000'
+        reviewers:
+          name: frontend-reviewers-2
+          ship: 1
+          assign: 2
+      - authors: '!frontend-team:@id=0000, !frontend-team:@id=0000'
+        reviewers:
+          name: frontend-all
+          ship: 1
+          assign: 2
+
+ci:
+  includes:
+    frontend_templates: infradev/templates/yaml/frontend.a.yaml
+
+  secret: sec-CHANGEME
+  runtime:
+    sandbox-owner: INFRADEV
+
+  actions:
+    check-pr:
+      title: check pr before merge
+      flow: check-pr
+      triggers:
+        - on: pr
+          into: trunk
+
+    pr_build:
+      title: Build
+      flow: build
+      triggers:
+        - on: pr
+          into: trunk
+
+    compare-bundles:
+      title: check bundle size before merge
+      flow: compare-bundles
+      triggers:
+        - on: pr
+          into: trunk
+          on-demand: true
+
+    make-stand:
+      title: Развернуть веточку на стенде
+      flow: make-stand
+      triggers:
+        - on: pr
+          on-demand: true
+
+    ai-review:
+      title: AI review
+      flow: ai-review
+      triggers:
+        - on: pr
+          into: trunk
+          required: false
+
+    ai-description:
+      title: Auto Description
+      flow: ai-description
+      triggers:
+        - on: pr
+          required: false
+
+  releases:
+    release_frontend:
+      title: Room Passport V2 (frontend)
+      flow: release-flow
+      cleanup:
+        reasons:
+          - cancel # Запускать cleanup при отмене релиза
+      auto:
+        conditions:
+          - min-commits: 1
+            since-last-release: 12h
+            schedule:
+              time: 09:00 - 18:00 MSK
+              days: TUE
+              # not-pre-holidays - обычным рабочим днем, однако, не днем перед выходными или праздниками
+              day-type: not-pre-holidays
+      branches:
+        pattern: releases/infradev/room-passport/frontend-v2-v${major}.${minor}.0
+      versions:
+        pattern: ${major}.${minor}.${patch}
+        initial:
+          major: '1'
+          minor: 1
+        default-increment: minor
+      filters:
+        - discovery: dir
+          ignore-sub-paths:
+            - '**.md'
+            - '**.env'
+            - '**.ini'
+            - '**.sh'
+            - '**.hjson'
+      stages:
+        - id: build
+          title: Build docker image
+        - id: testing
+          title: Release to testing
+        - id: stable
+          title: Release to stable
+
+  flows:
+    check-pr:
+      extends: frontend_templates#/ci/flows/check-pr-playwright
+
+    build:
+      jobs:
+        build:
+          title: Собрать Docker образ
+          task: common/misc/run_command
+          requirements: *requirements_lxc
+          input:
+            config:
+              arc_mount_config:
+                enabled: true
+              secret_environment_variables:
+                - key: DOCKER_OAUTH
+                  secret_spec:
+                    key: DOCKER_REGISTRY_TOKEN
+              cmd_line: |
+                . ci/tasklet/registry/common/misc/run_command/docker/docker_setup_0.sh
+                docker login -u robot-deploy -p $DOCKER_OAUTH registry.example.com
+                cd $WORKSPACE_PATH/${context.config_info.dir}
+
+                docker build .
+
+    compare-bundles:
+      extends: frontend_templates#/ci/flows/compare-bundles
+
+    make-stand:
+      extends: frontend_templates#/ci/flows/make-stand
+
+    ai-review:
+      extends: frontend_templates#/ci/flows/ai-review
+
+    ai-description:
+      extends: frontend_templates#/ci/flows/ai-description
+
+    release-flow:
+      title: Room Passport (frontend)
+      jobs:
+        # Stage: build
+        # ============================================================================================================================
+
+        build-docker-image:
+          title: Build Docker image
+          stage: build
+          task: common/misc/run_command
+          requirements: *requirements_lxc
+          attempts: 3
+          input:
+            config:
+              arc_mount_config:
+                enabled: true
+              secret_environment_variables:
+                - key: DOCKER_OAUTH
+                  secret_spec:
+                    key: DOCKER_REGISTRY_TOKEN
+                - key: S3_ACCESS_KEY_ID
+                  auto_decode: true
+                  secret_spec:
+                    uuid: sec-CHANGEME
+                    key: INFRADEV_S3_ACCESS_KEY_ID
+                - key: S3_ACCESS_SECRET_KEY
+                  auto_decode: true
+                  secret_spec:
+                    uuid: sec-CHANGEME
+                    key: INFRADEV_S3_ACCESS_SECRET_KEY
+              cmd_line: |
+                . ci/tasklet/registry/common/misc/run_command/docker/docker_setup_0.sh
+                docker login -u robot-deploy -p $DOCKER_OAUTH registry.example.com
+
+                cd $WORKSPACE_PATH/${context.config_info.dir}
+
+                docker build -f Dockerfile . -t registry.example.com/infradev/room-passport/frontend-v2:${context.version_info.full} \
+                  --build-arg YENV=production \
+                  --build-arg S3_ACCESS_KEY_ID=$S3_ACCESS_KEY_ID \
+                  --build-arg S3_ACCESS_SECRET_KEY=$S3_ACCESS_SECRET_KEY \
+                  --build-arg CURRENT_VERSION=${context.version_info.full}
+                docker push registry.example.com/infradev/room-passport/frontend-v2:${context.version_info.full}
+
+        # Stage: testing
+        # ============================================================================================================================
+
+        create-release-ticket:
+          title: Creating a release ticket in Tracker
+          needs: build-docker-image
+          stage: testing
+          task: common/tracker/create_issue
+          input:
+            config:
+              secret:
+                key: STARTREK_OAUTH_TOKEN
+              link:
+                queues:
+                  - INFRADEV
+                  - INFRADEVSUP
+            rules:
+              on_duplicate: UPDATE
+            template:
+              queue: INFRADEVRELEASE
+              assignee: ${context.flow_triggered_by}
+              fix_version: Room Passport Frontend ${context.version_info.major}.${context.version_info.minor}
+              followers:
+                - daniel-drake
+                - gg0sha
+                - photon
+              tags:
+                - frontend
+              abcServices:
+                - 'passport_of_conference_rooms'
+            update_template:
+              linked:
+                filter: 'Queue: INFRADEV,INFRADEVSUP'
+                comment: Release ${context.version_info.major}.${context.version_info.minor}.0 has been updated to ${context.version_info.full}
+
+        infra-create-test:
+          title: Creating an event in Infra
+          needs: create-release-ticket
+          stage: testing
+          task: common/monitoring/v2/infra_create_v2
+          input:
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+              doNotSendEmails: false
+              textual:
+                title: Release frontend V2 ${context.version_info.full}
+                description: |-
+                  CI url: ${context.ci_url}
+                  Job id: ${context.job_instance_id.job_id}
+              status:
+                severity: MINOR
+                type: MAINTENANCE
+              placement:
+                service_id: 21782
+                environment_id: 33022
+                data_centers:
+                  - sas
+                tickets:
+                  - ${tasks.create-release-ticket.issue.issue}
+
+        deploy-testing:
+          title: Выкатить сборку на тестинг сервис
+          needs: infra-create-test
+          stage: testing
+          task: common/deploy/create_release
+          input:
+            config:
+              stage_id: room-passport-test
+              patches:
+                - docker:
+                    docker_image_ref:
+                      deploy_unit_id: frontend-v2
+                      box_id: frontend-v2-box
+                    image_name: infradev/room-passport/frontend-v2:${context.version_info.full}
+
+        infra-close-test:
+          title: Closing event in Infra
+          stage: testing
+          task: common/monitoring/v2/infra_close_v2
+          needs: deploy-testing
+          input:
+            infra_identifier: ${tasks.infra-create-test.infra_identifier}
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+
+        update-release-ticket:
+          title: Transit release ticket to status "Ready For Test"
+          stage: testing
+          task: common/tracker/transit_issue
+          needs:
+            - deploy-testing
+          input:
+            transition:
+              ignore_no_transition: true
+              status: readyForTest # Поддерживается указание transition id, status key и status display (RU)
+            update_template:
+              summonees:
+                - daniel-drake
+              comment: Release [${context.version_info.full}](https://beta.room-passport.example.com/) it is possible to test
+
+        # Stage: stable
+        # ============================================================================================================================
+
+        infra-create-prod:
+          title: Creating an event in Infra
+          stage: stable
+          task: common/monitoring/v2/infra_create_v2
+          needs:
+            - infra-close-test
+            - update-release-ticket
+          manual:
+            enabled: true
+            prompt: 'Deploy to production?'
+          input:
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+              doNotSendEmails: false
+              textual:
+                title: Release frontend V2 ${context.version_info.full}
+                description: |-
+                  CI url: ${context.ci_url}
+                  Job id: ${context.job_instance_id.job_id}
+              status:
+                severity: MINOR
+                type: MAINTENANCE
+              placement:
+                service_id: 21782
+                environment_id: 33021
+                data_centers:
+                  - vla
+                  - sas
+                tickets:
+                  - ${tasks.create-release-ticket.issue.issue}
+
+        deploy-stable:
+          title: Выкатить сборку на продакшен сервис
+          stage: stable
+          task: common/deploy/create_release
+          needs: infra-create-prod
+          input:
+            config:
+              stage_id: room-passport-prod
+              patches:
+                - docker:
+                    docker_image_ref:
+                      deploy_unit_id: frontend-v2
+                      box_id: frontend-v2-box
+                    image_name: infradev/room-passport/frontend-v2:${context.version_info.full}
+
+        infra-close-prod:
+          title: Closing event in Infra
+          stage: stable
+          task: common/monitoring/v2/infra_close_v2
+          needs: deploy-stable
+          input:
+            infra_identifier: ${tasks.infra-create-prod.infra_identifier}
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+
+        close-release-ticket:
+          title: Closing the release ticket
+          stage: stable
+          task: common/tracker/transit_issue
+          needs: deploy-stable
+          input:
+            transition:
+              ignore_no_transition: true
+              status: closed # Поддерживается указание transition id, status key и status display (RU)
+            update_template:
+              comment: |
+                Release [${context.version_info.full}](https://beta.room-passport.example.com/) finished
+              linked:
+                filter: 'Queue: INFRADEV,INFRADEVSUP'
+                comment: |
+                  Linked release ticket for release #${context.version_info.full} resolved
+                transition:
+                  ignore_no_transition: true
+                  status: closed # Поддерживается указание transition id, status key и status display (RU)
+                  resolution: fixed #
+    cleanup-jobs:
+      jobs:
+        cleanup-release-ticket:
+          title: Closing release ticket
+          task: common/tracker/cleanup_issue
+          input:
+            config:
+              secret:
+                key: STARTREK_OAUTH_TOKEN
+            transition:
+              status: cancelled
+              ignore_no_transition: true
+            update_template:
+              comment: Release ${context.version_info.full} canceled
