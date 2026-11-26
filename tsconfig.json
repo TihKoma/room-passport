@@ -1,0 +1,18 @@
+{
+  "extends": "@yandex-infradev/linter/tsconfig",
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "shared/*": ["./shared/*"],
+      "features/*": ["./features/*"],
+      "entities/*": ["./entities/*"],
+      "app/*": ["./app/*"],
+      "pages/*": ["./pages/*"],
+      "widgets/*": ["./widgets/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "playwright.config"
+  ]
+}
