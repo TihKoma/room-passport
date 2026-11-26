@@ -1,0 +1,26 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 68px;
+  padding: 0 var(--g-space-4-xl);
+  border-bottom: 1px solid var(--g-color-line-generic);
+}
+
+.column {
+  display: flex;
+  gap: var(--g-space-5-xl);
+  align-items: center;
+
+  &.right {
+    gap: var(--g-space-s);
+  }
+}
+
+.menu {
+  display: flex;
+  gap: var(--g-space-5-xl);
+  align-items: center;
+}

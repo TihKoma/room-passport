@@ -1,0 +1,1 @@
+export { UserFooterItem } from './UserFooterItem';

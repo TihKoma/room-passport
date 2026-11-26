@@ -1,0 +1,41 @@
+.root {
+  flex: 0 0 auto;
+
+  color: var(--g-color-text-secondary);
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  column-gap: var(--g-space-2-xl);
+  align-items: center;
+  justify-content: space-between;
+
+  padding: var(--g-space-3-xl) var(--g-space-4-xl);
+}
+
+.column {
+  display: flex;
+  gap: var(--g-space-m);
+  align-items: center;
+
+  &.right {
+    gap: var(--g-space-xl);
+  }
+}
+
+.linksContainer {
+  display: flex;
+  gap: var(--g-space-s);
+  align-items: center;
+
+  margin-right: var(--g-space-xs);
+}
+
+.language {
+  display: flex;
+  gap: var(--g-space-xs);
+  align-items: center;
+
+  color: var(--g-color-text-secondary);
+}

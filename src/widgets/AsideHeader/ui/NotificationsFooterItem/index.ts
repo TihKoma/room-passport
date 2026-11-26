@@ -1,0 +1,1 @@
+export { NotificationsFooterItem } from './NotificationsFooterItem';
